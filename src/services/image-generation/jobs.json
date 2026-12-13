@@ -1,0 +1,33 @@
+{
+  "model": "openrouter/recraft/recraft-v4.1-flash-v2",
+  "apiModelSlug": "recraft/recraft-v4.1-flash-v2",
+  "endpoint": "https://openrouter.ai/api/v1/images",
+  "aspectRatio": "16:9",
+  "responseFormat": "url",
+  "jobs": [
+    {
+      "slug": "the-cost-of-context-switching",
+      "prompt": "Editorial abstract 3D illustration for an essay about context switching. Layered warm paper planes, one small ink-black sphere moving between soft stone-grey platforms, subtle shadows, cream background, refined minimal technology aesthetic, no text, no logos, wide 16:9 composition."
+    },
+    {
+      "slug": "dashboards-should-earn-their-pixels",
+      "prompt": "Editorial abstract 3D illustration about data with meaning. A few floating translucent panels with simple warm-grey bar shapes, one amber signal line, cream and stone palette, soft studio lighting, minimal, no text, no readable numbers, wide 16:9 composition."
+    },
+    {
+      "slug": "a-crm-is-a-memory-system",
+      "prompt": "Editorial 3D illustration about a CRM as a memory system. Interconnected warm ceramic discs and thin ink lines forming a quiet network, one small green node, cream background, soft shadows, sophisticated minimal product-design aesthetic, no text, wide 16:9 composition."
+    },
+    {
+      "slug": "designing-empty-states-with-respect",
+      "prompt": "Editorial abstract 3D illustration about empty states. A single empty cream card floating in a warm grey field, a thin dashed circle, one small ink dot, generous negative space, calm and premium, no text, no UI labels, wide 16:9 composition."
+    },
+    {
+      "slug": "local-first-demos-that-tell-the-truth",
+      "prompt": "Editorial abstract 3D illustration about honest local-first software. A stack of warm stone slabs with a small glowing amber core, contained inside a subtle ink outline, cream background, precise minimal technology aesthetic, no text, wide 16:9 composition."
+    },
+    {
+      "slug": "the-weekly-review-that-takes-20-minutes",
+      "prompt": "Editorial abstract 3D illustration about a calm weekly review. Circular arrangement of warm paper cards, a single ink-black ring, one green marker, soft natural shadows on a cream surface, minimal and organized, no text, wide 16:9 composition."
+    }
+  ]
+}

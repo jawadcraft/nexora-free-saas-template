@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500" role="img" aria-labelledby="title desc">
+  <title id="title">NEXORA mark</title>
+  <desc id="desc">A warm paper square with an ink circle, a cream N monogram and a single gold signal dot.</desc>
+  <rect width="500" height="500" rx="112" fill="#F2F0EB"/>
+  <rect x="18" y="18" width="464" height="464" rx="96" fill="none" stroke="#DCD8CF" stroke-width="2"/>
+  <circle cx="250" cy="250" r="166" fill="#1C1C19"/>
+  <path d="M191 319V181L309 319V181" fill="none" stroke="#F2F0EB" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="347" cy="153" r="17" fill="#C9A468"/>
+</svg>
