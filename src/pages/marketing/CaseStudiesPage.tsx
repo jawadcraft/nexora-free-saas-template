@@ -2,7 +2,10 @@ import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { caseStudies, caseStudyBySlug } from '../../config/content'
 import { usePageMeta } from '../../hooks/usePageMeta'
+import { visualImageFor } from '../../utils/visualImages'
 import { CtaBand } from '../../components/marketing/CtaBand'
+
+const caseVisuals = ['catalog-customers', 'catalog-projects', 'catalog-files', 'catalog-reports']
 
 export function CaseStudiesPage() {
   usePageMeta('Case studies', 'Illustrative NEXORA customer stories built for the portfolio demo.')
@@ -22,7 +25,7 @@ export function CaseStudiesPage() {
         <div className="container case-list">
           {caseStudies.map((study, index) => (
             <Link to={`/case-studies/${study.slug}`} className="case-row" key={study.slug}>
-              <span className="mono">CS / 0{index + 1}</span>
+              <div className="case-row-thumb">{visualImageFor(caseVisuals[index % caseVisuals.length]) && <img src={visualImageFor(caseVisuals[index % caseVisuals.length])} alt="" loading="lazy" />}<span>CS / 0{index + 1}</span></div>
               <div><h3>{study.title}</h3><p>{study.client} · {study.summary}</p></div>
               <div className="case-metric">{study.metric}<span>{study.metricLabel}</span></div>
               <ArrowRight />

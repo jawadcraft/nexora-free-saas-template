@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Clock3 } from 'lucide-react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { postBySlug, posts } from '../../config/content'
 import { usePageMeta } from '../../hooks/usePageMeta'
@@ -15,6 +15,7 @@ function PostCover({ slug, index, category }: { slug: string; index: number; cat
 
 export function BlogPage() {
   usePageMeta('Field notes', 'Essays on work, design systems, product decisions and building honest local-first demos.')
+  const [lead, ...rest] = posts
   return (
     <>
       <section className="page-hero">
@@ -28,18 +29,41 @@ export function BlogPage() {
         </div>
       </section>
       <section className="section">
-        <div className="container blog-grid">
-          {posts.map((post, index) => (
-            <article className="blog-card" key={post.slug}>
-              <PostCover slug={post.slug} index={index} category={post.category} />
-              <div className="blog-card-body">
-                <span className="mono">{post.category} · {post.read}</span>
-                <h3><Link to={`/blog/${post.slug}`}>{post.title}</Link></h3>
-                <p>{post.summary}</p>
-                <div className="blog-card-foot"><span>{post.date}</span><span>{post.author}</span></div>
+        <div className="container">
+          <article className="blog-lead">
+            <div className="blog-lead-media">
+              <PostCover slug={lead.slug} index={0} category={lead.category} />
+              <div className="blog-lead-label"><span>Featured field note</span><span>{lead.category}</span></div>
+            </div>
+            <div className="blog-lead-copy">
+              <div className="hstack gap-2 wrap" style={{ marginBottom: 16 }}><span className="mono" style={{ color: 'var(--accent)' }}>01 / The argument</span><span className="mono" style={{ color: 'var(--faint)' }}>{lead.read} read</span></div>
+              <h2><Link to={`/blog/${lead.slug}`}>{lead.title}</Link></h2>
+              <p>{lead.summary}</p>
+              <div className="blog-lead-foot">
+                <span className="hstack gap-2"><Avatar name={lead.author} size="sm" /><span><strong>{lead.author}</strong><span>{lead.date}</span></span></span>
+                <Link to={`/blog/${lead.slug}`} className="ref-text-link">Read the note <ArrowRight size={13} /></Link>
               </div>
-            </article>
-          ))}
+            </div>
+          </article>
+
+          <div className="blog-index-head"><div><span className="ref-mini-label">Continue reading</span><h2>More field notes.</h2></div><span className="blog-index-count">{rest.length} entries · updated for the template</span></div>
+          <div className="blog-grid blog-grid-2">
+            {rest.map((post, index) => (
+              <article className="blog-card blog-card-rich" key={post.slug}>
+                <div className="blog-card-media">
+                  <PostCover slug={post.slug} index={index + 1} category={post.category} />
+                  <span className="blog-card-cat">{post.category}</span>
+                  <Link to={`/blog/${post.slug}`} className="blog-card-hover" aria-label={`Read ${post.title}`}>Read the note <ArrowUpRight size={14} /></Link>
+                </div>
+                <div className="blog-card-body">
+                  <div className="hstack between gap-2" style={{ marginBottom: 7 }}><span className="mono" style={{ color: 'var(--faint)' }}>0{index + 2} / {post.category}</span><span className="hstack gap-1" style={{ fontSize: 8.5, color: 'var(--muted)' }}><Clock3 size={10} /> {post.read}</span></div>
+                  <h3><Link to={`/blog/${post.slug}`}>{post.title}</Link></h3>
+                  <p>{post.summary}</p>
+                  <div className="blog-card-foot"><span className="hstack gap-1"><Avatar name={post.author} size="sm" /> {post.author}</span><span>{post.date}</span></div>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
       <CtaBand title="The product is the longer essay." text="If the notes are interesting, the demo is where the argument becomes an interface." />

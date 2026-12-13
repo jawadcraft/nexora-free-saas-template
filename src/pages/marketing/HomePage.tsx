@@ -9,11 +9,12 @@ import { faqs, solutions, testimonials } from '../../config/content'
 import { usePageMeta } from '../../hooks/usePageMeta'
 import { useAppStore } from '../../stores/useAppStore'
 import { Avatar } from '../../components/ui/Avatar'
+import { CatalogCarousel } from '../../components/marketing/CatalogCarousel'
 import { EditorialHero } from '../../components/marketing/EditorialHero'
 import { FaqAccordion } from '../../components/marketing/FaqAccordion'
 import { PricingCards } from '../../components/marketing/PricingCards'
 import { ProductPreview } from '../../components/marketing/ProductPreview'
-import { WorkspaceCover } from '../../components/marketing/WorkspaceCover'
+import { visualImageFor } from '../../utils/visualImages'
 
 const tooltipStyle = { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 6, fontSize: 10, color: 'var(--ink)' }
 
@@ -29,6 +30,7 @@ export function HomePage() {
   ]
   const featuredProject = projects[0]
   const featuredTasks = tasks.filter((task) => task.projectId === featuredProject?.id)
+  const aboutImage = visualImageFor('hero-atmosphere')
   const roleMarks = [
     [Layers3, 'Product'], [MousePointer2, 'Design'], [Blocks, 'Engineering'], [Users, 'Success'], [Workflow, 'Operations'], [BarChart3, 'Data'],
   ] as const
@@ -37,24 +39,51 @@ export function HomePage() {
     <>
       <EditorialHero />
 
-      <section className="ref-about">
-        <div className="container ref-about-grid">
-          <div>
-            <h2>About NEXORA</h2>
-            <p>
-              A connected workspace for commercial teams that need the whole story: the project, the people,
-              the customer and the evidence. We build for continuation, not for another place to look.
-            </p>
-            <p style={{ fontSize: 12, color: 'var(--muted)', maxWidth: 430 }}>
-              This is a fictional SaaS product and a fully interactive frontend demo. No backend, API key or
-              payment gateway is required to explore it.
-            </p>
-            <Link to="/about" className="ref-text-link">More about the demo <ArrowUpRight size={13} /></Link>
+      <section className="ref-about ref-about-advanced">
+        <div className="container">
+          <div className="about-head">
+            <div>
+              <span className="ref-mini-label">About NEXORA / A workspace with a point of view</span>
+              <h2>Built for the work<br />behind the work.</h2>
+            </div>
+            <p className="about-lede">NEXORA connects the project, the people, the customer and the evidence into one legible surface. The goal is not another dashboard. It is continuation: arriving at the next decision with the context still intact.</p>
           </div>
-          <div className="ref-stats">
-            {[[String(projects.length).padStart(2, '0'), 'projects in the workspace'], [String(tasks.length), 'tasks with real state'], [String(customers.length), 'customer records'], [String(teamMembers.length).padStart(2, '0'), 'people with distinct roles']].map(([value, label]) => (
-              <div className="ref-stat" key={label}><strong>{value}</strong><span>{label}</span></div>
-            ))}
+          <div className="about-stage">
+            <div className="about-visual">
+              {aboutImage && <img src={aboutImage} alt="" loading="lazy" />}
+              <div className="about-visual-wash" />
+              <div className="about-visual-card">
+                <div className="hstack between"><span className="mono">Workspace signal</span><span className="dot dot-online" /></div>
+                <strong>68%</strong>
+                <div className="progress"><span style={{ width: '68%' }} /></div>
+                <div className="hstack between" style={{ fontSize: 8.5, color: 'rgba(248,246,240,.6)', marginTop: 5 }}><span>Project momentum</span><span>+9.4% this month</span></div>
+              </div>
+              <div className="about-visual-tag"><span>24.8607° N</span><span>Karachi / local-first</span></div>
+            </div>
+            <div className="about-copy">
+              <p>This is a fictional SaaS product and a fully interactive frontend template. Every module is navigable, every seeded relationship is coherent, and nothing pretends to need a backend you cannot see.</p>
+              <div className="about-tenets">
+                {[
+                  ['A record with a memory', 'A task knows its project. A project knows its people. A customer knows the work in flight.'],
+                  ['Dense where it matters', 'Tables for comparison, generous space for the decision, and one clear action on every screen.'],
+                  ['Honest about the simulation', 'Authentication, billing and permissions are labeled demos, not production claims.'],
+                ].map(([title, text], index) => (
+                  <div className="about-tenet" key={title}>
+                    <span>0{index + 1}</span>
+                    <div><strong>{title}</strong><p>{text}</p></div>
+                  </div>
+                ))}
+              </div>
+              <div className="hstack gap-3 wrap">
+                <Link to="/about" className="ref-text-link">More about the demo <ArrowUpRight size={13} /></Link>
+                <Link to="/download" className="ref-text-link">Download the template <ArrowRight size={13} /></Link>
+              </div>
+            </div>
+            <div className="about-stats">
+              {[[String(projects.length).padStart(2, '0'), 'projects in the workspace'], [String(tasks.length), 'tasks with real state'], [String(customers.length), 'customer records'], [String(teamMembers.length).padStart(2, '0'), 'people with distinct roles']].map(([value, label], index) => (
+                <div className="about-stat" key={label}><span className="about-stat-index">0{index + 1}</span><strong>{value}</strong><span>{label}</span></div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -68,26 +97,9 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="ref-section">
+      <section className="ref-section ref-catalog-section">
         <div className="container ref-catalog">
-          <div className="ref-catalog-intro">
-            <h2>Workspace<br />catalog</h2>
-            <p>A legible surface for every part of the work. Open one and the rest of the context follows.</p>
-            <Link to="/features" className="ref-text-link">All platform features <ArrowUpRight size={13} /></Link>
-            <div className="ref-catalog-nav"><button aria-label="Previous catalog page">←</button><button className="dark" aria-label="Next catalog page">→</button></div>
-          </div>
-          <div className="ref-catalog-cards">
-            {[
-              { variant: 'projects' as const, title: 'Projects', sub: `${projects.length} seeded projects`, to: '/features/project-command' },
-              { variant: 'customers' as const, title: 'Customer context', sub: `${customers.length} relationship records`, to: '/features/customer-context' },
-              { variant: 'analytics' as const, title: 'Analytics', sub: `${tasks.length} tasks summarized`, to: '/features/analytics' },
-            ].map((item, index) => (
-              <Link to={item.to} className="ref-catalog-card" key={item.title}>
-                <WorkspaceCover variant={item.variant} label={`NX / 0${index + 1}`} />
-                <div className="ref-catalog-card-foot"><h3>{item.title}</h3><p>{item.sub}</p><ArrowUpRight size={15} /></div>
-              </Link>
-            ))}
-          </div>
+          <CatalogCarousel />
         </div>
       </section>
 

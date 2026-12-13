@@ -1,7 +1,9 @@
-import { ArrowUpRight, Check, CircleDot, Users } from 'lucide-react'
+import { ArrowUpRight, BarChart3, Check, CircleDot, FileText, Users } from 'lucide-react'
 import { visualImageFor } from '../../utils/visualImages'
 
-export function WorkspaceCover({ variant, label }: { variant: 'projects' | 'customers' | 'analytics'; label: string }) {
+type CoverVariant = 'projects' | 'customers' | 'analytics' | 'team' | 'files' | 'reports'
+
+export function WorkspaceCover({ variant, label }: { variant: CoverVariant; label: string }) {
   const image = visualImageFor(`catalog-${variant}`)
   return (
     <div className={`ref-cover ref-cover-${variant} ${image ? 'has-image' : ''}`} aria-hidden="true">
@@ -52,6 +54,45 @@ export function WorkspaceCover({ variant, label }: { variant: 'projects' | 'cust
             <div className="cover-ui-foot"><span>+9.4%</span><ArrowUpRight size={10} /></div>
           </div>
           <div className="cover-note" style={{ right: 16, bottom: 16, left: 'auto' }}>Evidence<br />& reports</div>
+        </>
+      )}
+      {!image && variant === 'team' && (
+        <>
+          <div className="cover-orbit" style={{ width: 175, height: 175 }}>
+            <span className="cover-orbit-center"><Users size={17} /></span>
+            <span className="cover-orbit-node" style={{ top: '0%', left: '25%' }}>AR</span>
+            <span className="cover-orbit-node" style={{ top: '28%', right: '-2%' }}>DK</span>
+            <span className="cover-orbit-node" style={{ bottom: '1%', left: '44%' }}>NH</span>
+            <span className="cover-orbit-node" style={{ top: '44%', left: '-3%' }}>EP</span>
+          </div>
+          <div className="cover-note" style={{ left: 16, bottom: 16 }}>Team<br />administration</div>
+        </>
+      )}
+      {!image && variant === 'files' && (
+        <>
+          <div className="cover-ui cover-ui-a">
+            <div className="cover-ui-bar"><span><i /><i /><i /></span><span>LOCAL</span></div>
+            <strong>Workspace assets</strong>
+            <div className="cover-ui-foot"><span>24 files · 8.4 MB</span><span>Synced</span></div>
+          </div>
+          <div className="cover-ui cover-ui-b">
+            <FileText size={11} />
+            <div><strong>design-system.fig</strong><span>Design · 4.1 MB</span></div>
+            <Check size={11} />
+          </div>
+          <div className="cover-note" style={{ right: 16, bottom: 16, left: 'auto' }}>Files<br />& folders</div>
+        </>
+      )}
+      {!image && variant === 'reports' && (
+        <>
+          <div className="cover-bars">{[44, 67, 51, 82, 61, 73, 55, 88].map((height, index) => <span key={index} style={{ height: `${height}%` }} />)}</div>
+          <div className="cover-line" />
+          <div className="cover-ui cover-ui-a" style={{ width: 130, top: 16, right: 16, left: 'auto', bottom: 'auto' }}>
+            <span className="cover-eyebrow">Delivery report</span>
+            <strong style={{ fontSize: 21, letterSpacing: '-.06em' }}>+18.4%</strong>
+            <div className="cover-ui-foot"><span>6-week trend</span><BarChart3 size={10} /></div>
+          </div>
+          <div className="cover-note" style={{ right: 16, bottom: 16, left: 'auto' }}>Reports<br />& exports</div>
         </>
       )}
     </div>
