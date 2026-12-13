@@ -1,20 +1,12 @@
 import { ArrowLeft, ArrowRight, Check, LayoutDashboard, ListChecks, RotateCcw } from 'lucide-react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { solutions, solutionBySlug } from '../../config/content'
+import { visualForSolution as visualFor } from '../../config/visualMap'
 import { usePageMeta } from '../../hooks/usePageMeta'
 import { CtaBand } from '../../components/marketing/CtaBand'
 import { WorkspaceCover } from '../../components/marketing/WorkspaceCover'
 import { Avatar } from '../../components/ui/Avatar'
 import { useAppStore } from '../../stores/useAppStore'
-
-const solutionVisuals = {
-  'product-teams': 'projects',
-  agencies: 'files',
-  'customer-success': 'customers',
-  operations: 'team',
-} as const
-
-const visualFor = (slug: string) => solutionVisuals[slug as keyof typeof solutionVisuals] ?? 'analytics'
 
 export function SolutionsPage() {
   usePageMeta('Solutions', 'See how NEXORA fits product teams, agencies, customer success and operations.')

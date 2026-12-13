@@ -7,8 +7,9 @@ import { AppLayout } from './components/layout/AppLayout'
 import { AdminLayout } from './components/layout/AdminLayout'
 import { ProtectedRoute } from './components/common/ProtectedRoute'
 import { HomePage } from './pages/marketing/HomePage'
-import { FeaturesPage, FeatureDetailPage } from './pages/marketing/FeaturesPage'
-import { SolutionsPage, SolutionDetailPage } from './pages/marketing/SolutionsPage'
+import { FeaturesPage } from './pages/marketing/FeaturesPage'
+import { SolutionsPage } from './pages/marketing/SolutionsPage'
+import { FeatureModulePage, SolutionModulePage } from './pages/marketing/ModuleDetailPage'
 import { PricingPage } from './pages/marketing/PricingPage'
 import { DownloadPage } from './pages/marketing/DownloadPage'
 import { AboutPage } from './pages/marketing/AboutPage'
@@ -79,9 +80,16 @@ export default function App() {
         <Route element={<MarketingLayout />}>
           <Route path="/" element={<HomePage />} />
           <Route path="/features" element={<FeaturesPage />} />
-          <Route path="/features/:slug" element={<FeatureDetailPage />} />
+          <Route path="/features/:slug" element={<FeatureModulePage />} />
+          <Route path="/project-command" element={<Navigate to="/features/project-command" replace />} />
+          <Route path="/customer-context" element={<Navigate to="/features/customer-context" replace />} />
+          <Route path="/workspace-control" element={<Navigate to="/features/workspace-control" replace />} />
           <Route path="/solutions" element={<SolutionsPage />} />
-          <Route path="/solutions/:slug" element={<SolutionDetailPage />} />
+          <Route path="/solutions/:slug" element={<SolutionModulePage />} />
+          <Route path="/product-teams" element={<Navigate to="/solutions/product-teams" replace />} />
+          <Route path="/customer-success" element={<Navigate to="/solutions/customer-success" replace />} />
+          <Route path="/agencies" element={<Navigate to="/solutions/agencies" replace />} />
+          <Route path="/operations" element={<Navigate to="/solutions/operations" replace />} />
           <Route path="/pricing" element={<PricingPage />} />
           <Route path="/download" element={<DownloadPage />} />
           <Route path="/about" element={<AboutPage />} />

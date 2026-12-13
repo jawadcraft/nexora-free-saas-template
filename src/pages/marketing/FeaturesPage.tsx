@@ -2,20 +2,10 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Layers3, MousePointer2, Shi
 import { useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { features, featureBySlug } from '../../config/content'
+import { visualForFeature as visualFor } from '../../config/visualMap'
 import { usePageMeta } from '../../hooks/usePageMeta'
 import { CtaBand } from '../../components/marketing/CtaBand'
 import { WorkspaceCover } from '../../components/marketing/WorkspaceCover'
-
-const featureVisuals = {
-  'project-command': 'projects',
-  'task-orchestration': 'reports',
-  'customer-context': 'customers',
-  analytics: 'analytics',
-  'workspace-control': 'team',
-  files: 'files',
-} as const
-
-const visualFor = (slug: string) => featureVisuals[slug as keyof typeof featureVisuals] ?? 'projects'
 
 const foundations = [
   { icon: Layers3, title: 'Connected records', text: 'A task knows its project. A project knows its people. A customer knows the work in flight.' },

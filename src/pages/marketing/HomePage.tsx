@@ -1,6 +1,6 @@
 import {
   ArrowRight, ArrowUpRight, BarChart3, Blocks, BriefcaseBusiness, Building2, Check, CircleDot,
-  FileCheck2, FolderSearch, Handshake, Layers3, MessageSquare, MousePointer2,
+  FileCheck2, FolderSearch, Gauge, Handshake, Layers3, MessageSquare, MousePointer2,
   Search, Sparkles, Users, Workflow,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
@@ -133,6 +133,7 @@ export function HomePage() {
                 [FolderSearch, 'Make commitments visible', 'Tasks carry a brief, a checklist, a conversation and a date. The board shows flow; the list shows load.'],
                 [FileCheck2, 'Keep the relationship close', 'Customer records link to the delivery work they depend on, so the next conversation starts with context.'],
                 [Handshake, 'Read the evidence', 'Analytics summarize the same records you just worked in. Export the view when you need to share it.'],
+                [Gauge, 'Improve the system', 'The workspace learns from the week: what moved, what stalled and what needs a decision. The next pass starts with less reconstruction.'],
               ].map(([Icon, title, text]) => {
                 const Component = Icon as typeof MessageSquare
                 return (

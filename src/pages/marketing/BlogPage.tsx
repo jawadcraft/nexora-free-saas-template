@@ -1,4 +1,5 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight, Clock3 } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Search } from 'lucide-react'
+import { useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { postBySlug, posts } from '../../config/content'
 import { usePageMeta } from '../../hooks/usePageMeta'
@@ -13,56 +14,95 @@ function PostCover({ slug, index, category }: { slug: string; index: number; cat
   return <CoverArt index={index} label={`NX / ${category.toUpperCase()}`} />
 }
 
+function JournalArt({ slug, index, category }: { slug: string; index: number; category: string }) {
+  const image = blogImageFor(slug)
+  return <div className="journal-art">{image ? <img src={image} alt="" loading="lazy" /> : <CoverArt index={index} label={`NX / ${category.toUpperCase()}`} />}</div>
+}
+
 export function BlogPage() {
   usePageMeta('Field notes', 'Essays on work, design systems, product decisions and building honest local-first demos.')
-  const [lead, ...rest] = posts
+  const [category, setCategory] = useState('All')
+  const [query, setQuery] = useState('')
+  const categories = ['All', ...Array.from(new Set(posts.map((post) => post.category)))]
+  const filtered = posts.filter((post) => (category === 'All' || post.category === category) && (!query.trim() || `${post.title} ${post.summary} ${post.author} ${post.category}`.toLowerCase().includes(query.trim().toLowerCase())))
+  const [lead, ...rest] = filtered
   return (
     <>
-      <section className="page-hero">
-        <div className="container page-hero-inner">
-          <div>
-            <div className="breadcrumb-line"><Link to="/">Home</Link> / Field notes</div>
-            <h1>Notes from building the workspace.</h1>
-            <p>Short essays on context, dashboards, CRM memory, empty states and the engineering choices behind this demo.</p>
+      <section className="journal-hero">
+        <div className="container journal-hero-grid">
+          <div className="journal-hero-title">
+            <span className="journal-kicker">Field notes / Issue 06 / December 2026</span>
+            <h1>Ideas worth<br />carrying forward.</h1>
+            <p>Essays on work, systems, product decisions and the quiet craft of building a SaaS interface. Written from the NEXORA workspace.</p>
+            <div className="journal-hero-meta"><span>{posts.length} essays</span><span>32 min read</span><span>Jawad Iftikhar</span></div>
           </div>
-          <aside className="page-hero-aside"><span className="mono">The journal</span>Written for the NEXORA portfolio narrative. Six entries, no filler feed.</aside>
+          <div className="journal-cover-collage" aria-hidden="true">
+            {posts.slice(0, 3).map((post, index) => (
+              <div className={`journal-cover-card cover-${index}`} key={post.slug}><JournalArt slug={post.slug} index={index} category={post.category} /><span>{post.category}</span></div>
+            ))}
+            <span className="journal-cover-stamp">NX / FIELD NOTES</span>
+            <span className="journal-cover-caption">Six notes on making the work legible.</span>
+          </div>
         </div>
       </section>
-      <section className="section">
-        <div className="container">
-          <article className="blog-lead">
-            <div className="blog-lead-media">
-              <PostCover slug={lead.slug} index={0} category={lead.category} />
-              <div className="blog-lead-label"><span>Featured field note</span><span>{lead.category}</span></div>
-            </div>
-            <div className="blog-lead-copy">
-              <div className="hstack gap-2 wrap" style={{ marginBottom: 16 }}><span className="mono" style={{ color: 'var(--accent)' }}>01 / The argument</span><span className="mono" style={{ color: 'var(--faint)' }}>{lead.read} read</span></div>
-              <h2><Link to={`/blog/${lead.slug}`}>{lead.title}</Link></h2>
-              <p>{lead.summary}</p>
-              <div className="blog-lead-foot">
-                <span className="hstack gap-2"><Avatar name={lead.author} size="sm" /><span><strong>{lead.author}</strong><span>{lead.date}</span></span></span>
-                <Link to={`/blog/${lead.slug}`} className="ref-text-link">Read the note <ArrowRight size={13} /></Link>
-              </div>
-            </div>
-          </article>
 
-          <div className="blog-index-head"><div><span className="ref-mini-label">Continue reading</span><h2>More field notes.</h2></div><span className="blog-index-count">{rest.length} entries · updated for the template</span></div>
-          <div className="blog-grid blog-grid-2">
-            {rest.map((post, index) => (
-              <article className="blog-card blog-card-rich" key={post.slug}>
-                <div className="blog-card-media">
-                  <PostCover slug={post.slug} index={index + 1} category={post.category} />
-                  <span className="blog-card-cat">{post.category}</span>
-                  <Link to={`/blog/${post.slug}`} className="blog-card-hover" aria-label={`Read ${post.title}`}>Read the note <ArrowUpRight size={14} /></Link>
+      <div className="journal-toolbar-wrap">
+        <div className="container journal-toolbar">
+          <div className="journal-filters" role="group" aria-label="Filter journal by category">
+            {categories.map((item) => <button key={item} className={category === item ? 'active' : ''} onClick={() => setCategory(item)}>{item}</button>)}
+          </div>
+          <div className="journal-search"><Search size={14} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search the journal…" aria-label="Search the journal" /></div>
+        </div>
+      </div>
+
+      <section className="journal-body">
+        <div className="container journal-layout">
+          <aside className="journal-sidebar">
+            <span className="ref-mini-label">In this issue</span>
+            <ol>{posts.map((post, index) => <li key={post.slug}><Link to={`/blog/${post.slug}`}><span>0{index + 1}</span>{post.title}</Link></li>)}</ol>
+            <div className="journal-side-card">
+              <span className="mono">From the workspace</span>
+              <h3>Read the essay. Then open the product.</h3>
+              <p>The notes come from the same demo you can explore: projects, customers, analytics and a full admin surface.</p>
+              <div className="hstack gap-1 wrap"><Link to="/login" className="btn btn-sm btn-primary">Open demo</Link><Link to="/download" className="btn btn-sm">Download</Link></div>
+            </div>
+          </aside>
+
+          <div className="journal-entries">
+            {filtered.length === 0 ? (
+              <div className="journal-empty"><span className="mono">No results</span><h2>Nothing matches that search.</h2><p>Try a shorter term or another category. The full issue has six essays.</p><button className="btn btn-sm" onClick={() => { setQuery(''); setCategory('All') }}>Clear filters</button></div>
+            ) : (
+              <>
+                <article className="journal-feature">
+                  <Link to={`/blog/${lead.slug}`} className="journal-feature-art"><JournalArt slug={lead.slug} index={0} category={lead.category} /><span>Cover story</span></Link>
+                  <div className="journal-feature-copy">
+                    <span className="mono">01 / {lead.category} / {lead.read}</span>
+                    <h2><Link to={`/blog/${lead.slug}`}>{lead.title}</Link></h2>
+                    <p>{lead.summary}</p>
+                    <div className="journal-feature-foot">
+                      <span className="hstack gap-2"><Avatar name={lead.author} size="sm" /><span><strong>{lead.author}</strong><span>{lead.date}</span></span></span>
+                      <Link to={`/blog/${lead.slug}`} className="ref-text-link">Read essay <ArrowRight size={13} /></Link>
+                    </div>
+                  </div>
+                </article>
+
+                <div className="journal-list">
+                  {rest.map((post, index) => (
+                    <article className="journal-entry" key={post.slug}>
+                      <span className="journal-entry-num">0{index + 2}</span>
+                      <Link to={`/blog/${post.slug}`} className="journal-entry-art"><JournalArt slug={post.slug} index={index + 1} category={post.category} /></Link>
+                      <div className="journal-entry-copy">
+                        <span className="mono">{post.category} · {post.read}</span>
+                        <h3><Link to={`/blog/${post.slug}`}>{post.title}</Link></h3>
+                        <p>{post.summary}</p>
+                        <span className="journal-entry-meta">{post.date} · {post.author}</span>
+                      </div>
+                      <Link to={`/blog/${post.slug}`} className="journal-entry-arrow" aria-label={`Read ${post.title}`}><ArrowUpRight size={15} /></Link>
+                    </article>
+                  ))}
                 </div>
-                <div className="blog-card-body">
-                  <div className="hstack between gap-2" style={{ marginBottom: 7 }}><span className="mono" style={{ color: 'var(--faint)' }}>0{index + 2} / {post.category}</span><span className="hstack gap-1" style={{ fontSize: 8.5, color: 'var(--muted)' }}><Clock3 size={10} /> {post.read}</span></div>
-                  <h3><Link to={`/blog/${post.slug}`}>{post.title}</Link></h3>
-                  <p>{post.summary}</p>
-                  <div className="blog-card-foot"><span className="hstack gap-1"><Avatar name={post.author} size="sm" /> {post.author}</span><span>{post.date}</span></div>
-                </div>
-              </article>
-            ))}
+              </>
+            )}
           </div>
         </div>
       </section>
