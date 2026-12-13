@@ -20,7 +20,7 @@ const fileEnv = existsSync(envFile)
 const env = { ...fileEnv, ...process.env }
 const base = `${(env.VITE_BASE_PATH || '/').replace(/\/+$/, '')}/`.replace(/^([^/])/, '/$1')
 const siteUrl = `${(env.VITE_SITE_URL || 'https://jawadiftikhar-dev.github.io/nexora-free-saas-template').replace(/\/+$/, '')}/`
-const absolute = (path) => `${siteUrl}${path.replace(/^\//, '')}`
+const absolute = (path) => path === '/' ? siteUrl : `${siteUrl}${path.replace(/^\/+|\/+$/g, '')}/`
 const esc = (value) => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 
 const routes = [
