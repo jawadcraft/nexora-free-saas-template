@@ -1,189 +1,155 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Layers3, MousePointer2, ShieldCheck } from 'lucide-react'
-import { useState } from 'react'
-import { Link, Navigate, useParams } from 'react-router-dom'
-import { features, featureBySlug } from '../../config/content'
-import { visualForFeature as visualFor } from '../../config/visualMap'
+import { ArrowRight, ArrowUpRight, Check } from 'lucide-react'
+import type { CSSProperties } from 'react'
+import { Link } from 'react-router-dom'
+import { features } from '../../config/content'
+import type { ModuleLayout } from '../../config/modulePages'
 import { usePageMeta } from '../../hooks/usePageMeta'
 import { CtaBand } from '../../components/marketing/CtaBand'
-import { WorkspaceCover } from '../../components/marketing/WorkspaceCover'
+import { ModuleVisual } from '../../components/marketing/ModuleVisuals'
+
+const featureLayouts: Record<string, ModuleLayout> = {
+  'project-command': 'command',
+  'task-orchestration': 'board',
+  'customer-context': 'ledger',
+  analytics: 'evidence',
+  'workspace-control': 'console',
+  files: 'archive',
+}
+
+const featureAccents = ['#4d5a4e', '#a1763f', '#8a6532', '#6d8aa3', '#5e7063', '#92423d']
 
 const foundations = [
-  { icon: Layers3, title: 'Connected records', text: 'A task knows its project. A project knows its people. A customer knows the work in flight.' },
-  { icon: Check, title: 'A real local layer', text: 'Typed state, persisted preferences and CRUD operations that update every dependent view.' },
-  { icon: MousePointer2, title: 'Designed for the daily', text: 'Dense where it matters, quiet where it helps, and responsive down to a small phone.' },
-  { icon: ShieldCheck, title: 'Accessible by default', text: 'Keyboard paths, visible focus, semantic structure, reduced motion and readable contrast.' },
+  { title: 'Connected records', text: 'A task knows its project. A project knows its people. A customer knows the work in flight.' },
+  { title: 'A real local layer', text: 'Typed state, persisted preferences and CRUD operations that update every dependent view.' },
+  { title: 'Designed for the daily', text: 'Dense where it matters, quiet where it helps, and responsive down to a small phone.' },
+  { title: 'Honest by default', text: 'Demo boundaries are labelled. Buttons do what they say. No fake backend is implied.' },
 ]
 
 export function FeaturesPage() {
   usePageMeta('Features', 'Explore the NEXORA platform: projects, tasks, customer context, analytics, files and workspace control.')
-  const [active, setActive] = useState(features[0])
   return (
     <>
-      <section className="page-hero">
-        <div className="container page-hero-inner">
-          <div>
-            <div className="breadcrumb-line"><Link to="/">Home</Link> / Features</div>
-            <h1>One surface for the whole shape of the work.</h1>
-            <p>NEXORA connects the record, the relationship and the evidence. Start anywhere; the context follows.</p>
+      <section className="fp-hero">
+        <span className="fp-hero-watermark" aria-hidden="true">06</span>
+        <div className="container">
+          <nav className="md-crumb" aria-label="Breadcrumb"><Link to="/">Home</Link><span>/</span><span aria-current="page">Features</span></nav>
+          <div className="fp-hero-grid">
+            <div className="fp-hero-copy">
+              <span className="md-eyebrow"><i aria-hidden="true" />Platform index <span>/</span> 06 modules</span>
+              <h1>Six surfaces.<br /><span>One record.</span></h1>
+              <p>NEXORA connects the record, the relationship and the evidence. Start anywhere; the context follows. Every module is a different reading of one working record.</p>
+              <div className="fp-hero-actions">
+                <Link to="/login" className="btn btn-primary btn-lg">Open the demo <ArrowRight /></Link>
+                <Link to="/solutions" className="md-quiet-link">See the four lenses <ArrowUpRight size={14} /></Link>
+              </div>
+              <div className="fp-hero-facts">
+                <div><strong>06</strong><span>working surfaces</span></div>
+                <div><strong>35</strong><span>seeded tasks</span></div>
+                <div><strong>08</strong><span>demo teammates</span></div>
+                <div><strong>00</strong><span>backend calls</span></div>
+              </div>
+            </div>
+            <aside className="fp-hero-index" aria-label="Feature index">
+              <div className="fp-index-head"><span>Workspace index</span><span>06 modules</span></div>
+              {features.map((feature, index) => (
+                <Link to={`/features/${feature.slug}`} key={feature.slug}>
+                  <span className="fp-index-no">0{index + 1}</span>
+                  <span className="fp-index-kicker">{feature.kicker}</span>
+                  <span className="fp-index-title">{feature.title}</span>
+                  <ArrowUpRight size={14} />
+                </Link>
+              ))}
+              <div className="fp-index-foot"><span className="dot dot-online" />Every surface reads the same local record.</div>
+            </aside>
           </div>
-          <aside className="page-hero-aside"><span className="mono">Platform index</span>Every feature below is implemented in the demo with local state. Hover, focus or open one to see what it actually does.</aside>
         </div>
       </section>
 
-      <section className="section">
-        <div className="container feature-index-shell">
-          <div className="feature-index-list" onMouseLeave={() => setActive(features[0])}>
-            <div className="feature-index-intro"><span className="ref-mini-label">The index / 06 modules</span><p>One coherent workspace, six ways in. The stage follows your focus.</p></div>
+      <section className="fp-mosaic-section">
+        <div className="container">
+          <div className="fp-section-head">
+            <div>
+              <span className="md-chapter-label">The platform, surface by surface</span>
+              <h2>Not six tools.<br />One place to think.</h2>
+            </div>
+            <p>Each module holds a different altitude of the same work: the project, the promise, the evidence, the assets and the controls. Open any panel to see the full record.</p>
+          </div>
+          <div className="fp-mosaic">
             {features.map((feature, index) => (
-              <Link
-                to={`/features/${feature.slug}`}
-                className={`feature-index-item ${active.slug === feature.slug ? 'active' : ''}`}
-                key={feature.slug}
-                onMouseEnter={() => setActive(feature)}
-                onFocus={() => setActive(feature)}
-              >
-                <span className="feature-index-num">0{index + 1}</span>
-                <div className="feature-index-copy">
-                  <span className="mono">{feature.kicker}</span>
+              <Link to={`/features/${feature.slug}`} className={`fp-panel fp-panel-${index + 1}`} key={feature.slug} style={{ '--panel-accent': featureAccents[index] } as CSSProperties}>
+                <div className="fp-panel-top">
+                  <span className="fp-panel-no">0{index + 1}</span>
+                  <span className="fp-panel-kicker">{feature.kicker}</span>
+                  <span className="fp-panel-metric">{feature.metric}</span>
+                </div>
+                <div className="fp-panel-visual">
+                  <div className="md-visual"><ModuleVisual layout={featureLayouts[feature.slug]} /></div>
+                </div>
+                <div className="fp-panel-copy">
                   <h2>{feature.title}</h2>
                   <p>{feature.summary}</p>
+                  <div className="fp-panel-foot">
+                    <span>{feature.bullets.slice(0, 2).join(' · ')}</span>
+                    <span className="fp-panel-arrow"><ArrowUpRight size={14} /></span>
+                  </div>
                 </div>
-                <span className="feature-index-arrow"><ArrowUpRight size={15} /></span>
               </Link>
             ))}
           </div>
-
-          <aside className="feature-stage" aria-live="polite">
-            <div className="feature-stage-visual">
-              <WorkspaceCover variant={visualFor(active.slug)} label={`NX / ${active.kicker.toUpperCase()}`} />
-              <span className="feature-stage-mark">Live workspace surface</span>
-            </div>
-            <div className="feature-stage-copy">
-              <div className="hstack between gap-2"><span className="mono" style={{ color: 'var(--accent)' }}>Now viewing / {active.kicker}</span><span className="mono" style={{ color: 'var(--faint)' }}>{active.metric ?? 'Demo'}</span></div>
-              <h3>{active.title}</h3>
-              <p>{active.summary}</p>
-              <div className="hstack gap-1 wrap">{active.bullets.slice(0, 3).map((bullet) => <span className="tag" key={bullet}>{bullet}</span>)}</div>
-              <Link to={`/features/${active.slug}`} className="ref-text-link">Open the feature <ArrowRight size={13} /></Link>
-            </div>
-            <div className="feature-stage-foot"><span>Updates with local state</span><span>No backend required</span></div>
-          </aside>
         </div>
       </section>
 
-      <section className="section section-rule">
-        <div className="container feature-foundation">
-          <div className="feature-foundation-head">
-            <span className="ref-mini-label">The shared foundation</span>
-            <h2>Different surfaces.<br />One data model.</h2>
-            <p>The interface changes altitude; the record underneath stays consistent. That is what makes the workspace feel like a product rather than a collection of screens.</p>
-            <Link to="/download" className="ref-text-link">Download the template <ArrowUpRight size={13} /></Link>
-          </div>
-          <div className="feature-foundation-grid">
-            {foundations.map(({ icon: Icon, title, text }, index) => (
-              <article className="feature-foundation-card" key={title}>
-                <div className="hstack between"><Icon size={16} /><span className="mono">0{index + 1}</span></div>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-      <CtaBand />
-    </>
-  )
-}
-
-export function FeatureDetailPage() {
-  const { slug } = useParams()
-  const feature = slug ? featureBySlug(slug) : undefined
-  usePageMeta(feature?.title ?? 'Features', feature?.summary)
-  if (!feature) return <Navigate to="/features" replace />
-  const index = features.findIndex((item) => item.slug === feature.slug)
-  const prev = features[(index - 1 + features.length) % features.length]
-  const next = features[(index + 1) % features.length]
-  const related = features.filter((item) => item.slug !== feature.slug).slice(0, 2)
-
-  return (
-    <>
-      <section className="page-hero">
-        <div className="container page-hero-inner">
-          <div>
-            <div className="breadcrumb-line"><Link to="/">Home</Link> / <Link to="/features">Features</Link> / {feature.kicker}</div>
-            <h1>{feature.title}</h1>
-            <p>{feature.summary}</p>
-            <div className="hero-actions" style={{ marginTop: 20 }}>
-              <Link to="/login" className="btn btn-primary">Explore in the demo <ArrowRight /></Link>
-              <Link to="/features" className="btn">All features</Link>
-            </div>
-          </div>
-          <aside className="page-hero-aside"><span className="mono">Feature / {feature.kicker}</span>{feature.metric && <div style={{ fontFamily: 'var(--font-display)', fontSize: 40, letterSpacing: '-.06em', color: 'var(--ink)', marginTop: 8 }}>{feature.metric}</div>}A working module inside the NEXORA demo workspace.</aside>
-        </div>
-      </section>
-
-      <section className="feature-detail-stage">
-        <div className="container feature-detail-grid">
-          <div className="feature-detail-visual">
-            <WorkspaceCover variant={visualFor(feature.slug)} label={`NX / ${feature.kicker.toUpperCase()}`} />
-            <div className="feature-detail-visual-foot"><span>Interface preview</span><span>Seeded data · live state</span></div>
-          </div>
-          <div className="feature-detail-panel">
-            <span className="ref-mini-label">In the demo</span>
-            <h2>What you can actually do.</h2>
-            <ul className="feature-check-list">{feature.bullets.map((bullet) => <li key={bullet}><Check size={12} />{bullet}</li>)}</ul>
-            <div className="feature-detail-note"><span className="dot dot-online" /><span><strong>Fully interactive</strong>Changes persist in this browser until you reset the demo.</span></div>
-            <div className="hstack gap-2 wrap"><Link to="/login" className="btn btn-primary btn-sm">Open workspace</Link><Link to="/download" className="btn btn-sm">Download free</Link></div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container article-layout">
-          <article className="prose">
-            <h2>What it is</h2>
-            {feature.body.map((paragraph) => <p key={paragraph.slice(0, 20)}>{paragraph}</p>)}
-            <h2>What the demo includes</h2>
-            <ul>{feature.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
-            <blockquote>The measure of a feature is not how much it can do. It is how little you have to reconstruct after using it.</blockquote>
-            <h2>How it connects</h2>
-            <p>This module reads and writes the same local records as the dashboard, reports and search. Create something here and it appears where it should: in the project, the activity feed, the analytics, and the command palette.</p>
-            <div className="feature-module-links">
-              <Link to={`/features/${prev.slug}`}><ArrowLeft size={12} /><span><small>Previous</small>{prev.title}</span></Link>
-              <Link to={`/features/${next.slug}`}><span><small>Next</small>{next.title}</span><ArrowRight size={12} /></Link>
-            </div>
-          </article>
-          <aside className="article-aside">
-            <div className="mono">In this feature</div>
-            {feature.bullets.map((bullet) => <p key={bullet}>· {bullet}</p>)}
-            <div style={{ marginTop: 20, padding: 12, border: '1px solid var(--border)', borderRadius: 8, background: 'var(--surface)' }}>
-              <div className="mono" style={{ color: 'var(--accent)' }}>Try it</div>
-              <p style={{ fontSize: 10, color: 'var(--muted)', marginTop: 5 }}>Open the demo with the documented account and explore the full workspace.</p>
-              <Link to="/login" className="btn btn-sm btn-primary" style={{ marginTop: 8 }}>Open demo</Link>
-            </div>
-            <div className="divider" style={{ margin: '16px 0' }} />
-            <div className="mono">Related</div>
-            {related.map((item) => <p key={item.slug}><Link to={`/features/${item.slug}`} style={{ color: 'var(--ink)', fontWeight: 600 }}>{item.title}</Link></p>)}
-          </aside>
-        </div>
-      </section>
-
-      <section className="section section-rule">
+      <section className="fp-tissue-section">
         <div className="container">
-          <div className="section-head"><div><div className="section-index">Related</div><h2 className="section-title">Keep following the thread.</h2></div><Link to="/features" className="section-link">All features <ArrowRight size={13} /></Link></div>
-          <div className="grid-2">
-            {related.map((item) => (
-              <Link to={`/features/${item.slug}`} className="feature-related-card" key={item.slug}>
-                <div className="feature-related-visual">
-                  <WorkspaceCover variant={visualFor(item.slug)} label={`NX / ${item.kicker.toUpperCase()}`} />
-                </div>
-                <div className="feature-related-copy"><span className="mono">{item.kicker}</span><h3>{item.title}</h3><p>{item.summary}</p><span className="ref-text-link">Explore feature <ArrowRight size={12} /></span></div>
-              </Link>
-            ))}
+          <div className="fp-tissue">
+            <div className="fp-tissue-copy">
+              <span className="md-chapter-label">The connective tissue</span>
+              <h2>Six views.<br />One record.</h2>
+              <p>The interface changes altitude; the data underneath does not. A task knows its project. A project carries its files. A customer record points at the work that keeps the promise.</p>
+              <div className="fp-tissue-facts">
+                <div><strong>01</strong><span>typed local store</span></div>
+                <div><strong>06</strong><span>connected modules</span></div>
+                <div><strong>00</strong><span>sync queues</span></div>
+              </div>
+            </div>
+            <div className="fp-diagram" aria-label="Six feature surfaces connected to one local record">
+              <div className="fp-diagram-core"><span>One typed local record</span><strong>projects · tasks · people · customers · files</strong><i className="dot dot-online" /><em>Persisted in this browser</em></div>
+              <div className="fp-diagram-nodes">
+                {features.map((feature, index) => (
+                  <div className="fp-diagram-node" key={feature.slug}>
+                    <span>0{index + 1}</span>
+                    <strong>{feature.title}</strong>
+                    <Check size={12} />
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
-          <Link to="/features" className="btn btn-ghost" style={{ marginTop: 16 }}><ArrowLeft /> Back to all features</Link>
         </div>
       </section>
-      <CtaBand />
+
+      <section className="fp-foundation-section">
+        <div className="container">
+          <div className="fp-foundation">
+            <div className="fp-foundation-copy">
+              <span className="md-chapter-label">The shared foundation</span>
+              <h2>Different surfaces.<br />One standard.</h2>
+              <p>The visible product is only half the template. The other half is the engineering discipline underneath it: state, accessibility, responsiveness and honesty.</p>
+              <Link to="/download" className="md-quiet-link">Download the template <ArrowUpRight size={14} /></Link>
+            </div>
+            <ol className="fp-foundation-list">
+              {foundations.map((item, index) => (
+                <li key={item.title}>
+                  <span>0{index + 1}</span>
+                  <div><h3>{item.title}</h3><p>{item.text}</p></div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <CtaBand title="Start with the surface you need." text="Open the demo and move between the project, the task, the customer and the evidence without losing the thread." />
     </>
   )
 }

@@ -82,8 +82,11 @@ export default function App() {
           <Route path="/features" element={<FeaturesPage />} />
           <Route path="/features/:slug" element={<FeatureModulePage />} />
           <Route path="/project-command" element={<Navigate to="/features/project-command" replace />} />
+          <Route path="/task-orchestration" element={<Navigate to="/features/task-orchestration" replace />} />
           <Route path="/customer-context" element={<Navigate to="/features/customer-context" replace />} />
+          <Route path="/analytics" element={<Navigate to="/features/analytics" replace />} />
           <Route path="/workspace-control" element={<Navigate to="/features/workspace-control" replace />} />
+          <Route path="/files" element={<Navigate to="/features/files" replace />} />
           <Route path="/solutions" element={<SolutionsPage />} />
           <Route path="/solutions/:slug" element={<SolutionModulePage />} />
           <Route path="/product-teams" element={<Navigate to="/solutions/product-teams" replace />} />

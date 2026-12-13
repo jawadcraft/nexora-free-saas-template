@@ -135,7 +135,8 @@
 .ref-catalog-card-foot { display: flex; align-items: flex-start; gap: 8px; padding: 13px 2px 0; }
 .ref-catalog-card-foot h3 { font-size: 17px; letter-spacing: -.03em; }
 .ref-catalog-card-foot p { font-size: 9.5px; color: var(--muted); margin-top: 2px; }
-.ref-catalog-card-foot svg { margin-left: auto; color: var(--faint); margin-top: 3px; flex: none; }
+.ref-catalog-card-foot > svg { margin-left: auto; color: var(--faint); margin-top: 3px; flex: none; }
+.catalog-slide-arrow svg { margin: 0; }
 
 /* Covers */
 .ref-cover { position: relative; height: 280px; border-radius: 20px; overflow: hidden; border: 1px solid rgba(28,28,25,.08); transition: transform var(--dur-3) var(--ease), box-shadow var(--dur-3) var(--ease); }
@@ -472,8 +473,8 @@
 .catalog-slide:hover .ref-cover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
 .catalog-slide-meta { display: block; font-family: var(--font-mono); font-size: 6.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); margin-bottom: 4px; }
 .catalog-slide .ref-catalog-card-foot h3 { font-size: 17px; }
-.catalog-slide-arrow { width: 28px; height: 28px; border: 1px solid var(--border); border-radius: 50%; display: inline-grid; place-items: center; align-self: center; justify-self: end; line-height: 0; color: var(--muted); flex: none; transition: background var(--dur-2) var(--ease), color var(--dur-2) var(--ease), transform var(--dur-2) var(--ease); }
-.catalog-slide-arrow svg { display: block; }
+.catalog-slide-arrow { width: 28px; height: 28px; border: 1px solid var(--border); border-radius: 50%; display: grid; place-items: center; align-self: center; line-height: 0; color: var(--muted); flex: none; transition: background var(--dur-2) var(--ease), color var(--dur-2) var(--ease), transform var(--dur-2) var(--ease); }
+.catalog-slide-arrow svg { display: block; margin: 0; width: 15px; height: 15px; }
 .catalog-slide .ref-catalog-card-foot { align-items: center; }
 .catalog-slide:hover .catalog-slide-arrow { background: var(--ink); color: var(--bg); transform: rotate(45deg); border-color: var(--ink); }
 

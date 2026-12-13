@@ -10,6 +10,7 @@ import './styles/layout.css'
 import './styles/marketing.css'
 import './styles/pages.css'
 import './styles/editorial.css'
+import './styles/modules.css'
 import App from './App'
 import { ToastViewport } from './components/ui/ToastViewport'
 
