@@ -83,7 +83,7 @@ export function FeaturesPage() {
                   <span className="fp-panel-metric">{feature.metric}</span>
                 </div>
                 <div className="fp-panel-visual">
-                  <div className="md-visual"><ModuleVisual layout={featureLayouts[feature.slug]} /></div>
+                  <div className="md-visual" aria-hidden="true"><ModuleVisual layout={featureLayouts[feature.slug]} /></div>
                 </div>
                 <div className="fp-panel-copy">
                   <h2>{feature.title}</h2>

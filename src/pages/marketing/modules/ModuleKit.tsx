@@ -54,7 +54,7 @@ export function ModuleHero({
             {meta.length > 0 && <div className="md-hero-meta">{meta.map((item) => <span key={item}>{item}</span>)}</div>}
           </div>
           <div className="md-hero-art">
-            <div className="md-visual">{visual}</div>
+            <div className="md-visual" aria-hidden="true">{visual}</div>
             <div className="md-visual-caption"><span>Illustrative product surface</span><span>{caption}</span></div>
           </div>
         </div>
@@ -147,9 +147,9 @@ export function RelatedModules({ kind, items, backTo, backLabel }: {
             <Link to={item.to} className="md-related-card" key={item.to}>
               <div className="md-related-media">
                 {item.image ? <img src={item.image} alt="" loading="lazy" /> : <span>{String(index + 1).padStart(2, '0')}</span>}
-                <span className="md-related-media-index">{String(index + 1).padStart(2, '0')}</span>
+                <span className="md-related-media-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                 {item.image && (
-                  <div className="md-related-overlay">
+                  <div className="md-related-overlay" aria-hidden="true">
                     <div className="md-related-overlay-head"><span className="md-related-overlay-dots"><i /><i /><i /></span><span>{item.kicker}</span></div>
                     <strong>{item.title}</strong>
                     <div className="md-related-overlay-bar"><i style={{ width: `${62 + index * 12}%` }} /></div>
@@ -193,7 +193,7 @@ export function ModuleEnd({
 export function EmbeddedVisual({ children, label, note }: { children: ReactNode; label: string; note: string }) {
   return (
     <div className="md-embed">
-      <div className="md-visual">{children}</div>
+      <div className="md-visual" aria-hidden="true">{children}</div>
       <div className="md-embed-caption"><span>{label}</span><span>{note}</span></div>
     </div>
   )
