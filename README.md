@@ -2,7 +2,7 @@
 
 A **free, open-source SaaS website template** and interactive workspace demo built with React, TypeScript and custom CSS. It includes a complete marketing site, authentication screens, onboarding, member dashboard, project and task management, CRM, files, analytics, billing simulation and a separate admin area.
 
-**Live demo:** https://jawadiftikhar-dev.github.io/nexora-free-saas-template/  
+**Live demo:** https://nexora.jawadiftikhar.com/  
 **Download / source:** https://github.com/jawadiftikhar-dev/nexora-free-saas-template
 
 > One workspace. Complete control. Better decisions.
@@ -107,7 +107,7 @@ The template is prepared for search discovery and static hosting:
 - `%BASE_URL%`-aware favicon, manifest and router basename
 - GitHub Actions workflow for GitHub Pages deployment
 
-`VITE_BASE_PATH` and `VITE_SITE_URL` live in `.env.production`. Change them if you fork the repository under a different name or deploy to a custom domain.
+`VITE_BASE_PATH` and `VITE_SITE_URL` live in `.env.production`. The production site is served from the custom domain `nexora.jawadiftikhar.com`, so the base path is `/`. Change these values and `public/CNAME` if you fork the repository under a different name or deploy to another domain.
 
 ## Currency
 
