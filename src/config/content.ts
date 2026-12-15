@@ -282,7 +282,7 @@ export const faqs = [
   { q: 'How does authentication work?', a: 'Authentication is simulated for the demo. The documented demo account is compared in the browser; no password is stored in LocalStorage and no production security is claimed.' },
   { q: 'Can I try the admin dashboard?', a: 'Yes. The demo account has Owner-level navigation, and the admin area is available at /admin. Admin access is a simulated role experience, not secure authorization.' },
   { q: 'Which stack was used?', a: 'React, TypeScript, React Router DOM, custom CSS, Framer Motion, Lucide React, Recharts, React Hook Form, Zod and Zustand, built with Vite.' },
-  { q: 'Why are some visuals local SVGs?', a: 'The project is designed to work without external image-generation access. The requested OpenRouter image model is documented in the reusable image service configuration; local temporary visuals are clearly identified.' },
+  { q: 'Why are some visuals local SVGs?', a: 'All artwork in NEXORA was created for the project by Jawad Iftikhar and is stored locally - no external image service is used at runtime.' },
   { q: 'Can I switch back to light mode?', a: 'Yes. Use the theme control in the top navigation or the Appearance settings. Light, dark and system preferences are all persisted locally.' },
 ]
 
