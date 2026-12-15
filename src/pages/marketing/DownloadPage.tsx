@@ -7,7 +7,7 @@ import { Link } from 'react-router-dom'
 import { usePageMeta } from '../../hooks/usePageMeta'
 import { CtaBand } from '../../components/marketing/CtaBand'
 
-const repoUrl = import.meta.env.VITE_GITHUB_REPO || 'https://github.com/jawadiftikhar-dev/nexora-free-saas-template'
+const repoUrl = import.meta.env.VITE_GITHUB_REPO || 'https://github.com/jawadcraft/nexora-free-saas-template'
 const developerUrl = import.meta.env.VITE_DEVELOPER_URL || 'https://www.jawadiftikhar.com'
 const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || 'hello@jawadiftikhar.com'
 const whatsapp = import.meta.env.VITE_WHATSAPP || '+923076987496'

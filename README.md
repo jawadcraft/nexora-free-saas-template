@@ -3,7 +3,7 @@
 A **free, open-source SaaS website template** and interactive workspace demo built with React, TypeScript and custom CSS. It includes a complete marketing site, authentication screens, onboarding, member dashboard, project and task management, CRM, files, analytics, billing simulation and a separate admin area.
 
 **Live demo:** https://nexora.jawadiftikhar.com/  
-**Download / source:** https://github.com/jawadiftikhar-dev/nexora-free-saas-template
+**Download / source:** https://github.com/jawadcraft/nexora-free-saas-template
 
 > One workspace. Complete control. Better decisions.
 
@@ -21,7 +21,7 @@ Need this template customized, a premium redesign, real integrations, a backend,
 ## Download and run
 
 ```bash
-git clone https://github.com/jawadiftikhar-dev/nexora-free-saas-template.git
+git clone https://github.com/jawadcraft/nexora-free-saas-template.git
 cd nexora-free-saas-template
 npm install
 npm run dev
