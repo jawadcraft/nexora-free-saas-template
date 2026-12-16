@@ -71,6 +71,7 @@ export function MarketingFooter() {
         </div>
       </div>
       <div className="footer-wordmark" aria-hidden="true">NEXORA</div>
-    </footer>
+    
+                <a href="https://docs.jawadiftikhar.com/docs/nexora.html">Documentation</a></footer>
   )
 }

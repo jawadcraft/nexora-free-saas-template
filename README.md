@@ -2,6 +2,7 @@
 
 [![Download the complete source](https://img.shields.io/badge/Download-Complete_Source_Code-111111?style=flat-square&logo=github)](https://github.com/jawadcraft/nexora-free-saas-template/archive/refs/heads/main.zip)
 Prefer to browse the code? [Open the repository](https://github.com/jawadcraft/nexora-free-saas-template).
+> **Full documentation:** [docs.jawadiftikhar.com/docs/nexora.html](https://docs.jawadiftikhar.com/docs/nexora.html) - setup, customisation, deployment and connecting real data.
 
 A **free, open-source SaaS website template** and interactive workspace demo built with React, TypeScript and custom CSS. It includes a complete marketing site, authentication screens, onboarding, member dashboard, project and task management, CRM, files, analytics, billing simulation and a separate admin area.
 
